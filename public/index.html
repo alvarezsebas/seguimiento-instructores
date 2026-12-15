@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seguimiento a instructores · SENA Risaralda</title>
+  <script>
+    // Aplica el tema guardado antes de pintar para evitar parpadeo
+    try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- Íconos (trazo, 24×24) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><path d="M21 12H9"/></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== Acceso ===== -->
+  <main id="vista-acceso" class="acceso" hidden>
+    <section class="acceso-marca">
+      <div class="acceso-sello">
+        <img class="logo-placa" src="/img/logo-sena-risaralda.png" alt="SENA Risaralda" width="320" height="368">
+        <span>Centro de Comercio y Servicios<br>Regional Risaralda</span>
+      </div>
+      <div>
+        <h1>Seguimiento a instructores, cursos y desplazamientos</h1>
+        <ul class="beneficios">
+          <li><svg class="ico"><use href="#i-book"/></svg><div><strong>Registre sus cursos</strong><span>Programa, municipio, horario y días de desplazamiento en un solo formulario.</span></div></li>
+          <li><svg class="ico"><use href="#i-route"/></svg><div><strong>Proyecte sus desplazamientos</strong><span>La proyección mensual se calcula sola mientras escribe.</span></div></li>
+          <li><svg class="ico"><use href="#i-cap"/></svg><div><strong>Siga a sus aprendices</strong><span>Vea el avance de cada curso y cuántos aprendices culminan.</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="acceso-panel">
+      <div class="pestanas" role="tablist">
+        <button role="tab" aria-selected="true" data-modo="login">Iniciar sesión</button>
+        <button role="tab" aria-selected="false" data-modo="registro">Crear cuenta</button>
+      </div>
+
+      <form id="form-login" class="form-acceso" novalidate>
+        <label>Correo<input type="email" name="email" autocomplete="email" required></label>
+        <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+        <p class="error" role="alert"></p>
+        <button class="btn btn-primario" type="submit">Iniciar sesión</button>
+      </form>
+
+      <form id="form-registro" class="form-acceso" novalidate hidden>
+        <label>Nombre completo
+          <input name="nombre" autocomplete="off" placeholder="Nombres y apellidos" required>
+        </label>
+        <label>Correo<input type="email" name="email" autocomplete="email" required></label>
+        <label>Contraseña<input type="password" name="password" autocomplete="new-password" minlength="8" required>
+          <small>Mínimo 8 caracteres.</small></label>
+        <p class="error" role="alert"></p>
+        <button class="btn btn-primario" type="submit">Crear cuenta</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== Aplicación ===== -->
+  <div id="vista-app" hidden>
+    <header class="barra">
+      <div class="barra-titulo">
+        <span class="logo-mini"><img src="/img/simbolo-sena.png" alt="SENA" width="160" height="156"></span>
+        <div>
+          <strong>Seguimiento a instructores</strong>
+          <span>Centro de Comercio y Servicios – Regional Risaralda</span>
+        </div>
+      </div>
+      <div class="barra-usuario">
+        <button id="btn-tema" class="btn-icono" aria-label="Cambiar a modo oscuro"><svg class="ico"><use href="#i-moon"/></svg></button>
+        <span class="avatar" id="usuario-avatar" aria-hidden="true"></span>
+        <div class="usuario-datos"><span id="usuario-nombre"></span><span id="usuario-rol" class="rol"></span></div>
+        <button id="btn-salir" class="btn-icono" aria-label="Salir"><svg class="ico"><use href="#i-logout"/></svg></button>
+      </div>
+    </header>
+
+    <nav class="secciones" id="secciones">
+      <button data-seccion="panel" aria-current="page"><svg class="ico"><use href="#i-panel"/></svg>Panel</button>
+      <button data-seccion="cursos"><svg class="ico"><use href="#i-list"/></svg><span id="nav-cursos">Mis cursos</span></button>
+      <button data-seccion="instructores" data-solo-admin><svg class="ico"><use href="#i-card"/></svg>Instructores</button>
+      <button data-seccion="usuarios" data-solo-admin><svg class="ico"><use href="#i-shield"/></svg>Usuarios y perfiles</button>
+    </nav>
+
+    <main class="contenido">
+      <!-- Panel -->
+      <section id="seccion-panel">
+        <div class="saludo">
+          <div>
+            <p class="saludo-fecha" id="saludo-fecha"></p>
+            <h1 id="saludo-titulo"></h1>
+            <p id="saludo-texto"></p>
+          </div>
+          <button class="btn btn-primario" data-nuevo-curso><svg class="ico"><use href="#i-plus"/></svg>Registrar curso</button>
+        </div>
+
+        <div class="kpis" id="kpis"></div>
+
+        <div class="graficos">
+          <article class="grafico">
+            <h2>Cursos por estado</h2>
+            <div class="dona-wrap" id="grafico-estados"></div>
+          </article>
+          <article class="grafico">
+            <h2>Aprendices</h2>
+            <div id="grafico-aprendices"></div>
+          </article>
+          <article class="grafico">
+            <h2>Desplazamientos por municipio</h2>
+            <p class="grafico-desc">Veces al mes, sumando todos los cursos</p>
+            <div id="grafico-municipios"></div>
+          </article>
+          <article class="grafico">
+            <h2>Próximos a terminar</h2>
+            <p class="grafico-desc">Cursos en ejecución según su fecha de terminación</p>
+            <div id="proximos"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Cursos -->
+      <section id="seccion-cursos" hidden>
+        <form class="filtros" id="filtros">
+          <label id="filtro-instructor-wrap" hidden>Instructor
+            <select name="instructor"><option value="">Todos</option></select></label>
+          <label class="con-icono">Buscar<span><svg class="ico"><use href="#i-search"/></svg><input name="buscar" placeholder="Programa, instructor o novedad"></span></label>
+          <label>Municipio<input name="municipio"></label>
+          <label>Estado<select name="estado"><option value="">Todos</option></select></label>
+          <label>Desde<input type="date" name="desde"></label>
+          <label>Hasta<input type="date" name="hasta"></label>
+          <button type="reset" class="btn btn-enlace">Limpiar filtros</button>
+        </form>
+
+        <dl class="resumen" id="resumen"></dl>
+
+        <div class="acciones">
+          <h2 id="titulo-tabla">Mis cursos</h2>
+          <div>
+            <a id="btn-exportar" class="btn btn-secundario" href="/api/cursos/exportar.csv"><svg class="ico"><use href="#i-download"/></svg>Descargar CSV</a>
+            <button class="btn btn-primario" data-nuevo-curso><svg class="ico"><use href="#i-plus"/></svg>Registrar curso</button>
+          </div>
+        </div>
+
+        <div class="tabla-wrap">
+          <table class="tabla" id="tabla-cursos">
+            <thead><tr>
+              <th class="col-instructor">Instructor</th>
+              <th>Programa o curso</th><th>Municipio</th><th>Horario</th><th>Días que se desplaza</th>
+              <th>Estado</th><th>Inicio</th><th>Terminación</th><th>Avance</th>
+              <th class="num">Matric.</th><th class="num">Termin.</th><th class="num">Culminación</th><th>Novedades</th>
+              <th class="num">Despl./mes</th><th>Proyección mensual</th><th><span class="sr">Acciones</span></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="vacio" id="tabla-vacia" hidden></div>
+        </div>
+      </section>
+
+      <!-- Instructores (admin) -->
+      <section id="seccion-instructores" hidden>
+        <div class="acciones">
+          <h2>Instructores</h2>
+          <label class="con-icono buscador"><span class="sr">Buscar instructor</span><span><svg class="ico"><use href="#i-search"/></svg><input id="buscar-instructor" placeholder="Buscar por nombre o municipio"></span></label>
+        </div>
+        <div class="tarjetas" id="tarjetas-instructores"></div>
+      </section>
+
+      <!-- Usuarios (admin) -->
+      <section id="seccion-usuarios" hidden>
+        <div class="acciones"><h2>Usuarios y perfiles</h2></div>
+        <p class="nota">Todas las cuentas nuevas quedan como <b>docente</b>. Cambie el perfil a <b>admin</b> solo para quien deba ver y editar la información de todos. Un usuario <b>inactivo</b> no puede ingresar, pero sus cursos se conservan.</p>
+        <div class="tabla-wrap">
+          <table class="tabla" id="tabla-usuarios">
+            <thead><tr><th>Nombre</th><th>Correo</th><th class="num">Cursos</th><th>Registrado</th><th>Perfil</th><th>Estado</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== Formulario de curso ===== -->
+  <dialog id="dialogo-curso" aria-labelledby="dialogo-titulo">
+    <form id="form-curso" method="dialog" novalidate>
+      <header><h2 id="dialogo-titulo">Registrar curso</h2>
+        <button type="button" class="btn-icono" data-cerrar aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button></header>
+
+      <div class="campos">
+        <label class="ancho" id="campo-instructor" hidden>Instructor<select name="usuario_id"></select></label>
+        <label class="ancho">Programa o curso que orienta *<input name="programa" required maxlength="200"></label>
+        <label>Municipio *<input name="municipio" required maxlength="100"></label>
+        <label>Horario<input name="horario" placeholder="Ej. 6:00 p. m. – 10:00 p. m." maxlength="100"></label>
+        <fieldset class="ancho"><legend>Días de la semana que se desplaza</legend><div id="dias" class="dias"></div></fieldset>
+        <fieldset class="ancho"><legend>Estado del curso *</legend><div id="estados" class="estados-opciones"></div></fieldset>
+        <label>Fecha de inicio<input type="date" name="fecha_inicio"></label>
+        <label>Fecha de terminación<input type="date" name="fecha_fin"></label>
+        <label>N.º de aprendices matriculados<input type="number" name="matriculados" min="0" step="1" inputmode="numeric"></label>
+        <label>N.º de aprendices que terminaron<input type="number" name="terminaron" min="0" step="1" inputmode="numeric"></label>
+        <label class="ancho">Novedades de aprendices<textarea name="novedades" rows="3" maxlength="2000"></textarea></label>
+        <label>¿Cuántas veces al mes se desplaza?<input type="number" name="desplazamientos_mes" min="0" step="1" inputmode="numeric"></label>
+        <div class="proyeccion"><span>Proyección mensual</span><output id="proyeccion">—</output></div>
+      </div>
+
+      <p class="error" role="alert"></p>
+      <footer>
+        <button type="button" class="btn btn-enlace" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn btn-primario" id="btn-guardar">Guardar curso</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

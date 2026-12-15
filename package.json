@@ -1,0 +1,25 @@
+{
+  "name": "seguimiento-instructores-sena",
+  "version": "1.0.0",
+  "description": "Matriz dinámica de seguimiento a instructores, cursos y desplazamientos – SENA Regional Risaralda (Express + Postgres, lista para Netlify)",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "make-admin": "node scripts/make-admin.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@netlify/database": "^2.0.4",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.23.1",
+    "serverless-http": "^4.0.0"
+  }
+}

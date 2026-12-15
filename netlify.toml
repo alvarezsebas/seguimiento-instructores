@@ -1,0 +1,31 @@
+[build]
+  # La interfaz es estática; la API corre como función.
+  publish = "public"
+  command = "echo 'Sin compilación: interfaz estática + función api'"
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["express", "@netlify/database", "pg", "@neondatabase/serverless", "ws"]
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# /api/* → función "api" (Express ve la ruta original /api/...)
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# Cualquier otra ruta muestra la aplicación
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"
