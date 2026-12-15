@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const db = require('../db');
 const h = require('../async');
+const { leerVariable } = require('../env');
 const { MSG_INACTIVO, emitirSesion, cerrarSesion, requiereSesion } = require('../auth');
 
 const router = express.Router();
@@ -24,7 +25,7 @@ function fallo(clave) {
 // separados por coma). Sirve para crear el primer administrador donde no hay consola,
 // como en Netlify. Después, los admins pueden asignar perfiles desde la web.
 function esAdminInicial(email) {
-  return String(process.env.ADMIN_EMAILS || '').toLowerCase().split(',').map((s) => s.trim()).filter(Boolean).includes(email);
+  return String(leerVariable('ADMIN_EMAILS') || '').toLowerCase().split(',').map((s) => s.trim()).filter(Boolean).includes(email);
 }
 
 // Todo registro nuevo queda como DOCENTE. El perfil admin solo se asigna

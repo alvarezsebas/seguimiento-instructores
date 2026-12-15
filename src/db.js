@@ -5,13 +5,14 @@
 //    embebido que guarda los datos en la carpeta data/ y no requiere instalar nada.
 const path = require('path');
 const fs = require('fs');
+const { leerVariable } = require('./env');
 
 let motor; // { query(text, params) -> { rows }, transaccion(fn) }
 let listo; // promesa de inicialización (una vez por proceso)
 
 function urlConexion() {
-  if (process.env.NETLIFY_DB_URL) return process.env.NETLIFY_DB_URL;
-  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
+  const url = leerVariable('NETLIFY_DB_URL') || leerVariable('DATABASE_URL');
+  if (url) return url;
   try { return require('@netlify/database').getConnectionString(); } catch { return null; }
 }
 

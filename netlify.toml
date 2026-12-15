@@ -10,12 +10,7 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# /api/* → función "api" (Express ve la ruta original /api/...)
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/api/:splat"
-  status = 200
-  force = true
+# /api/* lo atiende la función "api" (ver config.path en netlify/functions/api.mjs).
 
 # Cualquier otra ruta muestra la aplicación
 [[redirects]]

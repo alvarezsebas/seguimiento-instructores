@@ -49,7 +49,7 @@ La restricción se aplica en el servidor (cada consulta SQL filtra por el usuari
 El proyecto ya trae `netlify.toml`:
 
 - La interfaz (`public/`) la sirve la CDN de Netlify.
-- La API corre como la función `netlify/functions/api.js` (la misma app Express, con `serverless-http`). Las rutas `/api/*` se redirigen a ella.
+- La API corre como la función `netlify/functions/api.mjs` (la misma app Express, con `serverless-http`), publicada en la ruta `/api/*`.
 - La base de datos es **Netlify Database** (Postgres). Se crea sola en el primer despliegue porque el proyecto incluye el paquete `@netlify/database`; Netlify pone la conexión en la variable `NETLIFY_DB_URL`. Requiere un plan de Netlify basado en créditos (el plan gratis actual lo es).
 - Las tablas se crean solas en la primera petición.
 
@@ -97,7 +97,7 @@ src/
     cursos.js      /api/cursos CRUD, resumen, exportar.csv
     admin.js       /api/admin  usuarios y cambio de perfil
 public/            Interfaz (HTML, CSS y JS sin frameworks)
-netlify/functions/api.js   Función de Netlify que envuelve la app Express
+netlify/functions/api.mjs  Función de Netlify (formato moderno, ruta /api/*) que envuelve la app Express
 netlify.toml       Configuración de Netlify (publicación, función y redirecciones)
 scripts/make-admin.js
 ```
