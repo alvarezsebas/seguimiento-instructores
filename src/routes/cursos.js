@@ -83,7 +83,7 @@ router.get('/resumen', h(async (req, res) => {
     : 1;
   for (const k of Object.keys(r)) r[k] = r[k] ?? 0;
 
-  // Tasa de culminación: solo cursos finalizados con ambos datos diligenciados.
+  // Tasa de certificación: solo cursos finalizados con ambos datos diligenciados.
   const cul = await db.get(`
     SELECT COALESCE(SUM(c.matriculados), 0)::int AS m, COALESCE(SUM(c.terminaron), 0)::int AS t
     FROM cursos c JOIN usuarios u ON u.id = c.usuario_id
@@ -131,9 +131,9 @@ router.get('/exportar.csv', h(async (req, res) => {
   const filas = await db.all(`${SELECT_BASE} ${where} ORDER BY u.nombre, c.fecha_inicio`, params);
   const cols = [
     ['Nombre del instructor', 'instructor'], ['Programa o curso que orienta', 'programa'],
-    ['Municipio', 'municipio'], ['Horario', 'horario'], ['Días de la semana que se desplaza', 'dias'],
+    ['Municipio', 'municipio'], ['Horario', 'horario'], ['Día de la semana que imparte la formación', 'dias'],
     ['Estado del curso', 'estado'], ['Fecha de inicio', 'fecha_inicio'], ['Fecha de terminación', 'fecha_fin'],
-    ['N.º de aprendices matriculados', 'matriculados'], ['N.º de aprendices que terminaron', 'terminaron'],
+    ['N.º de aprendices matriculados', 'matriculados'], ['N.º de aprendices que se certificaron', 'terminaron'],
     ['Novedades de aprendices', 'novedades'], ['¿Cuántas veces al mes se desplaza?', 'desplazamientos_mes'],
     ['Proyección mensual', 'proyeccion_mensual'],
   ];

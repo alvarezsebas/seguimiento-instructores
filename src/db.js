@@ -74,7 +74,7 @@ const ESQUEMA = [
      fecha_inicio        TEXT,               -- G (YYYY-MM-DD)
      fecha_fin           TEXT,               -- H
      matriculados        INTEGER CHECK (matriculados IS NULL OR matriculados >= 0),               -- I
-     terminaron          INTEGER CHECK (terminaron IS NULL OR terminaron >= 0),                   -- J
+     terminaron          INTEGER CHECK (terminaron IS NULL OR terminaron >= 0),                   -- J (aprendices que se certificaron)
      novedades           TEXT,               -- K
      desplazamientos_mes INTEGER CHECK (desplazamientos_mes IS NULL OR desplazamientos_mes >= 0), -- L
      creado_en           TEXT    NOT NULL DEFAULT to_char(now() AT TIME ZONE 'America/Bogota', 'YYYY-MM-DD HH24:MI:SS'),

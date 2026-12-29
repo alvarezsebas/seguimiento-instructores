@@ -55,9 +55,9 @@
       <div>
         <h1>Seguimiento a instructores, cursos y desplazamientos</h1>
         <ul class="beneficios">
-          <li><svg class="ico"><use href="#i-book"/></svg><div><strong>Registre sus cursos</strong><span>Programa, municipio, horario y días de desplazamiento en un solo formulario.</span></div></li>
+          <li><svg class="ico"><use href="#i-book"/></svg><div><strong>Registre sus cursos</strong><span>Programa, municipio, horario y días en que imparte la formación en un solo formulario.</span></div></li>
           <li><svg class="ico"><use href="#i-route"/></svg><div><strong>Proyecte sus desplazamientos</strong><span>La proyección mensual se calcula sola mientras escribe.</span></div></li>
-          <li><svg class="ico"><use href="#i-cap"/></svg><div><strong>Siga a sus aprendices</strong><span>Vea el avance de cada curso y cuántos aprendices culminan.</span></div></li>
+          <li><svg class="ico"><use href="#i-cap"/></svg><div><strong>Siga a sus aprendices</strong><span>Vea el avance de cada curso y cuántos aprendices se certifican.</span></div></li>
         </ul>
       </div>
     </section>
@@ -176,9 +176,9 @@
           <table class="tabla" id="tabla-cursos">
             <thead><tr>
               <th class="col-instructor">Instructor</th>
-              <th>Programa o curso</th><th>Municipio</th><th>Horario</th><th>Días que se desplaza</th>
+              <th>Programa o curso</th><th>Municipio</th><th>Horario</th><th>Día que imparte la formación</th>
               <th>Estado</th><th>Inicio</th><th>Terminación</th><th>Avance</th>
-              <th class="num">Matric.</th><th class="num">Termin.</th><th class="num">Culminación</th><th>Novedades</th>
+              <th class="num">Matric.</th><th class="num">Certif.</th><th class="num">Certificación</th><th>Novedades</th>
               <th class="num">Despl./mes</th><th>Proyección mensual</th><th><span class="sr">Acciones</span></th>
             </tr></thead>
             <tbody></tbody>
@@ -221,12 +221,12 @@
         <label class="ancho">Programa o curso que orienta *<input name="programa" required maxlength="200"></label>
         <label>Municipio *<input name="municipio" required maxlength="100"></label>
         <label>Horario<input name="horario" placeholder="Ej. 6:00 p. m. – 10:00 p. m." maxlength="100"></label>
-        <fieldset class="ancho"><legend>Días de la semana que se desplaza</legend><div id="dias" class="dias"></div></fieldset>
+        <fieldset class="ancho"><legend>Día de la semana que imparte la formación</legend><div id="dias" class="dias"></div></fieldset>
         <fieldset class="ancho"><legend>Estado del curso *</legend><div id="estados" class="estados-opciones"></div></fieldset>
         <label>Fecha de inicio<input type="date" name="fecha_inicio"></label>
         <label>Fecha de terminación<input type="date" name="fecha_fin"></label>
         <label>N.º de aprendices matriculados<input type="number" name="matriculados" min="0" step="1" inputmode="numeric"></label>
-        <label>N.º de aprendices que terminaron<input type="number" name="terminaron" min="0" step="1" inputmode="numeric"></label>
+        <label>N.º de aprendices que se certificaron<input type="number" name="terminaron" min="0" step="1" inputmode="numeric"></label>
         <label class="ancho">Novedades de aprendices<textarea name="novedades" rows="3" maxlength="2000"></textarea></label>
         <label>¿Cuántas veces al mes se desplaza?<input type="number" name="desplazamientos_mes" min="0" step="1" inputmode="numeric"></label>
         <div class="proyeccion"><span>Proyección mensual</span><output id="proyeccion">—</output></div>

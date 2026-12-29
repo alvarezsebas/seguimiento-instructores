@@ -10,18 +10,18 @@ Versión web del archivo **Formato dinámico de seguimiento de instructores (EFR
 | Lista desplegable de **Estado** (Planeado, En ejecución, Finalizado, Suspendido, Cancelado) | Selector con los mismos valores, validado también en el servidor |
 | Lista de **Días** | Casillas de selección múltiple (Lunes … Domingo, Variable / según programación) |
 | Validación de fechas entre 2020-01-01 y 2035-12-31 | Igual, en cliente y servidor |
-| Números enteros ≥ 0 en matriculados, terminaron y desplazamientos | Igual |
+| Números enteros ≥ 0 en matriculados, certificados y desplazamientos | Igual |
 | Columna M `=IF(L="","",L&" desplazamiento(s)/mes")` | Proyección mensual calculada en vivo en el formulario y en la API |
 | Colores condicionales por estado | Etiquetas de estado con los mismos colores |
 | Filtros de la tabla (instructor, municipio, estado, fechas) | Barra de filtros + búsqueda libre |
 | Hoja *Resumen* (COUNTA, COUNTIF, SUM) | Franja de indicadores que se recalcula con los filtros activos |
 
-Controles adicionales que el Excel no tenía: la fecha de terminación no puede ser anterior a la de inicio, y los aprendices que terminaron no pueden superar a los matriculados.
+Controles adicionales que el Excel no tenía: la fecha de terminación no puede ser anterior a la de inicio, y los aprendices que se certificaron no pueden superar a los matriculados.
 
 ## Interfaz
 
-- **Panel:** saludo con resumen del día, indicadores con íconos, gráfico de dona de cursos por estado, aprendices matriculados frente a los que terminaron con tasa de culminación (solo cursos finalizados), barras de desplazamientos por municipio y lista de cursos próximos a terminar.
-- **Cursos:** tabla con filtros, avance de cada curso según sus fechas, porcentaje de culminación y exportación a CSV.
+- **Panel:** saludo con resumen del día, indicadores con íconos, gráfico de dona de cursos por estado, aprendices matriculados frente a los que se certificaron con tasa de certificación (solo cursos finalizados), barras de desplazamientos por municipio y lista de cursos próximos a terminar.
+- **Cursos:** tabla con filtros, avance de cada curso según sus fechas, porcentaje de certificación y exportación a CSV.
 - **Instructores (admin):** tarjetas por instructor con sus cursos por estado, aprendices, desplazamientos, municipios y acceso directo a sus cursos.
 - **Usuarios y perfiles (admin):** cambio de rol docente ↔ admin.
 - **Modo claro y oscuro:** sigue el sistema operativo y se puede cambiar con el botón de la barra superior.

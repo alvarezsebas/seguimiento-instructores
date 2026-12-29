@@ -307,15 +307,15 @@ function pintarAprendices(r) {
   cont.replaceChildren(el('div', { class: 'aprendices' },
     el('div', { class: 'cifras' },
       el('div', {}, el('b', {}, num(r.total_matriculados)), el('span', {}, 'Matriculados')),
-      el('div', {}, el('b', {}, num(r.total_terminaron)), el('span', {}, 'Terminaron')),
-      el('div', {}, el('b', {}, cul === null ? '—' : `${cul.toLocaleString('es-CO')} %`), el('span', {}, 'Tasa de culminación'))),
+      el('div', {}, el('b', {}, num(r.total_terminaron)), el('span', {}, 'Se certificaron')),
+      el('div', {}, el('b', {}, cul === null ? '—' : `${cul.toLocaleString('es-CO')} %`), el('span', {}, 'Tasa de certificación'))),
     el('div', { class: 'barras' },
       el('div', { class: 'barra-fila' }, el('span', { class: 'nombre' }, 'Matriculados'), carril(100 * r.total_matriculados / max, 'var(--planeado-s)'), el('span', { class: 'valor' }, num(r.total_matriculados))),
-      el('div', { class: 'barra-fila' }, el('span', { class: 'nombre' }, 'Terminaron'), carril(100 * r.total_terminaron / max, 'var(--verde)'), el('span', { class: 'valor' }, num(r.total_terminaron)))),
+      el('div', { class: 'barra-fila' }, el('span', { class: 'nombre' }, 'Certificados'), carril(100 * r.total_terminaron / max, 'var(--verde)'), el('span', { class: 'valor' }, num(r.total_terminaron)))),
     el('div', { class: 'medidor' },
       el('p', {}, cul === null
-        ? 'La tasa de culminación aparece cuando haya cursos finalizados con matriculados y terminados diligenciados.'
-        : el('span', {}, 'De cada 100 aprendices en cursos finalizados, ', el('strong', {}, `${Math.round(cul)} culminaron`), '.'))),
+        ? 'La tasa de certificación aparece cuando haya cursos finalizados con matriculados y certificados diligenciados.'
+        : el('span', {}, 'De cada 100 aprendices en cursos finalizados, ', el('strong', {}, `${Math.round(cul)} se certificaron`), '.'))),
   ));
 }
 
@@ -372,7 +372,7 @@ async function cargarCursos() {
 function pintarResumenFiltro(r) {
   const items = [
     ['Cursos', r.total_cursos], ['En ejecución', r.en_ejecucion], ['Finalizados', r.finalizados],
-    ['Planeados', r.planeados], ['Matriculados', r.total_matriculados], ['Terminaron', r.total_terminaron],
+    ['Planeados', r.planeados], ['Matriculados', r.total_matriculados], ['Certificados', r.total_terminaron],
     ['Desplaz./mes', r.total_desplazamientos_mes],
   ];
   $('#resumen').replaceChildren(...items.map(([t, v]) => el('div', {}, el('dt', {}, t), el('dd', {}, num(v)))));
@@ -464,7 +464,7 @@ function pintarTarjetas() {
         el('div', {}, el('b', {}, num(i.cursos)), el('span', {}, 'Cursos')),
         el('div', {}, el('b', {}, num(i.matriculados)), el('span', {}, 'Aprendices')),
         el('div', {}, el('b', {}, num(i.desplazamientos)), el('span', {}, 'Despl./mes'))),
-      pct !== null ? el('div', { class: 'avance' }, carril(pct), el('small', {}, `Cursos finalizados: ${num(i.term_finalizados)} de ${num(i.matric_finalizados)} aprendices culminaron (${pct} %)`)) : null,
+      pct !== null ? el('div', { class: 'avance' }, carril(pct), el('small', {}, `Cursos finalizados: ${num(i.term_finalizados)} de ${num(i.matric_finalizados)} aprendices se certificaron (${pct} %)`)) : null,
       i.municipios ? el('p', { class: 'municipios' }, icono('pin'), i.municipios.split(',').join(', ')) : null,
       i.cursos ? el('button', { class: 'btn btn-secundario', onclick: () => verCursosDe(i.id) }, icono('list'), 'Ver cursos') : null,
     );
@@ -519,7 +519,7 @@ function validarEnCliente(d) {
   if (!d.estado) return 'Seleccione el estado del curso.';
   if (d.fecha_inicio && d.fecha_fin && d.fecha_fin < d.fecha_inicio) return 'La fecha de terminación no puede ser anterior a la fecha de inicio.';
   if (d.matriculados !== '' && d.terminaron !== '' && Number(d.terminaron) > Number(d.matriculados))
-    return 'Los aprendices que terminaron no pueden superar a los matriculados.';
+    return 'Los aprendices que se certificaron no pueden superar a los matriculados.';
   return '';
 }
 

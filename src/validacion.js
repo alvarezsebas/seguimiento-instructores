@@ -50,14 +50,14 @@ function validarCurso(body) {
   c.fecha_inicio = fecha(body.fecha_inicio, 'La fecha de inicio', errores);
   c.fecha_fin = fecha(body.fecha_fin, 'La fecha de terminación', errores);
   c.matriculados = entero(body.matriculados, 'N.º de aprendices matriculados', errores);
-  c.terminaron = entero(body.terminaron, 'N.º de aprendices que terminaron', errores);
+  c.terminaron = entero(body.terminaron, 'N.º de aprendices que se certificaron', errores);
   c.desplazamientos_mes = entero(body.desplazamientos_mes, '¿Cuántas veces al mes se desplaza?', errores);
 
   if (c.fecha_inicio && c.fecha_fin && c.fecha_fin < c.fecha_inicio) {
     errores.push('La fecha de terminación no puede ser anterior a la fecha de inicio.');
   }
   if (c.matriculados !== null && c.terminaron !== null && c.terminaron > c.matriculados) {
-    errores.push('Los aprendices que terminaron no pueden superar a los matriculados.');
+    errores.push('Los aprendices que se certificaron no pueden superar a los matriculados.');
   }
 
   return { curso: c, errores };
